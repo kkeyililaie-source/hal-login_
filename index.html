@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Ocean Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #061a40, #174c91, #79c9ff);
+}
+
+/* Background Glow */
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #8be9ff, transparent 70%);
+    opacity: 0.2;
+    animation: glow 5s infinite alternate;
+}
+
+@keyframes glow {
+    from { transform: scale(0.8); }
+    to { transform: scale(1.3); }
+}
+
+/* Bubbles */
+.bubble {
+    position: fixed;
+    bottom: -100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    animation: float 8s infinite linear;
+}
+
+.b1 { left: 10%; width: 35px; height: 35px; animation-duration: 7s; }
+.b2 { left: 30%; width: 20px; height: 20px; animation-duration: 9s; }
+.b3 { left: 70%; width: 45px; height: 45px; animation-duration: 6s; }
+.b4 { left: 90%; width: 25px; height: 25px; animation-duration: 8s; }
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Login Card */
+.login-box {
+    width: 350px;
+    max-width: 90%;
+    padding: 35px 28px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.35);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+    color: #9ff5ff;
+}
+
+/* Animal */
+.animal {
+    font-size: 75px;
+    margin-bottom: 8px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #7ddcff;
+}
+
+.subtitle {
+    margin-top: 8px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    color: #d9f5ff;
+}
+
+/* Input */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: #e0f4ff;
+}
+
+.input-group input:focus {
+    border-color: #7eeaff;
+    box-shadow: 0 0 12px #55cfff;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #55baff, #8beaff);
+    color: #063b72;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #72ddff;
+}
+
+/* Message */
+.message {
+    margin-top: 16px;
+    font-size: 13px;
+    min-height: 20px;
+    color: white;
+}
+
+.success {
+    color: #b6ffed;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #d5f4ff;
+}
+
+.decor {
+    margin-top: 12px;
+    font-size: 23px;
+}
+
+/* Goodbye Screen */
+.goodbye {
+    text-align: center;
+    color: white;
+    z-index: 5;
+    animation: appear 0.6s ease;
+}
+
+.goodbye h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.goodbye p {
+    margin-bottom: 20px;
+}
+
+.open-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #1760a5;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px white;
+}
+
+/* Mobile */
+@media (max-width: 400px) {
+    .login-box {
+        padding: 28px 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .animal {
+        font-size: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Bubble Animation -->
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+<div class="bubble b4"></div>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+
+    <button class="close-btn" onclick="closePage()" title="Close">×</button>
+
+    <div class="animal">🐱🐬</div>
+
+    <h1>OCEAN LOGIN</h1>
+
+    <p class="subtitle">
+        Welcome back! ♡<br>
+        Please login to continue
+    </p>
+
+    <form onsubmit="login(event)">
+
+        <div class="input-group">
+            <input
+                type="text"
+                id="username"
+                placeholder="Username"
+                autocomplete="off"
+                required
+            >
+        </div>
+
+        <div class="input-group">
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="login-btn">
+            🐾 LOGIN
+        </button>
+
+    </form>
+
+    <p class="message" id="message"></p>
+
+    <div class="decor">🐧 🪼 🐠</div>
+
+    <div class="footer">
+        HAVE A NICE DAY ♡
+    </div>
+
+</div>
+
+<script>
+
+/* USERNAME & PASSWORD */
+const USERNAME = "keyla s";
+const PASSWORD = "2929";
+
+/* LOGIN FUNCTION */
+function login(event) {
+    event.preventDefault();
+
+    const user = document.getElementById("username")
+        .value.trim().toLowerCase();
+
+    const pass = document.getElementById("password").value;
+
+    const message = document.getElementById("message");
+
+    if (user === USERNAME && pass === PASSWORD) {
+        message.innerHTML = "Welcome, Keyla S! 🐬✨";
+        message.classList.add("success");
+    } else {
+        message.innerHTML = "Username atau password salah! 🥺";
+        message.classList.remove("success");
+    }
+}
+
+/* CLOSE FUNCTION - AKTIF */
+function closePage() {
+
+    document.body.innerHTML = `
+        <div class="goodbye">
+            <h1>🐾 Goodbye!</h1>
+            <p>Login page has been closed.</p>
+
+            <button class="open-btn" onclick="reopenPage()">
+                Open Again ↻
+            </button>
+        </div>
+    `;
+}
+
+/* OPEN AGAIN */
+function reopenPage() {
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
