@@ -1,333 +1,419 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Keyla S - Ocean Login</title>
+<title>KEYLA S | Ocean World</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
+  margin: 0;
   font-family: Arial, sans-serif;
-  overflow: hidden;
-  background: linear-gradient(180deg, #061b46, #007cbe, #63eaff);
+  min-height: 100vh;
+  overflow-x: hidden;
   color: white;
+  background: linear-gradient(160deg, #001e46, #007da9, #42d9ed);
 }
 
-/* LAUT */
+/* BACKGROUND OCEAN */
 .ocean {
   position: fixed;
   inset: 0;
   overflow: hidden;
+  z-index: 0;
   background:
-    radial-gradient(circle at 20% 20%, #47dfff55, transparent 30%),
-    linear-gradient(180deg, #071b49 0%, #006aa8 55%, #60e8f7 100%);
+    radial-gradient(circle at 20% 20%, #8af8ff55, transparent 30%),
+    radial-gradient(circle at 80% 70%, #00e5ff44, transparent 35%),
+    linear-gradient(160deg, #001c40, #006f9e, #29bdd7);
 }
 
-.wave {
-  position: absolute;
-  width: 200%;
-  height: 180px;
-  left: -50%;
-  bottom: -40px;
-  border-radius: 50%;
-  background: #ffffff25;
-  animation: wave 7s ease-in-out infinite alternate;
-}
-
-.wave:nth-child(2) {
-  bottom: -75px;
-  opacity: .5;
-  animation-duration: 10s;
-}
-
-@keyframes wave {
-  from { transform: translateX(-3%) rotate(0deg); }
-  to { transform: translateX(3%) rotate(4deg); }
-}
-
-/* BUBBLES */
 .bubble {
   position: absolute;
-  bottom: -30px;
-  width: 12px;
-  height: 12px;
-  border: 1px solid #ffffff80;
+  bottom: -100px;
   border-radius: 50%;
-  background: #ffffff30;
-  animation: rise 8s linear infinite;
+  background: #ffffff24;
+  border: 1px solid #ffffff40;
+  animation: rise linear infinite;
 }
+
+.b1 { left: 10%; width: 25px; height: 25px; animation-duration: 9s; }
+.b2 { left: 30%; width: 14px; height: 14px; animation-duration: 12s; }
+.b3 { left: 55%; width: 35px; height: 35px; animation-duration: 11s; }
+.b4 { left: 78%; width: 20px; height: 20px; animation-duration: 8s; }
+.b5 { left: 90%; width: 45px; height: 45px; animation-duration: 14s; }
 
 @keyframes rise {
-  to {
-    transform: translateY(-110vh);
-    opacity: 0;
-  }
+  0% { transform: translateY(0) scale(.7); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-120vh) scale(1.3); opacity: 0; }
 }
 
-/* LOGIN */
+/* MAIN */
 .container {
   position: relative;
-  z-index: 5;
-  width: 100%;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 25px;
 }
 
+/* 3D CARD */
 .card {
+  width: 100%;
+  max-width: 370px;
   position: relative;
-  width: 350px;
-  max-width: 100%;
-  padding: 35px 25px;
-  text-align: center;
-  border-radius: 28px;
-  border: 1px solid #ffffff60;
-  background: #ffffff18;
+  padding: 30px 24px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #ffffff30, #ffffff0b);
+  border: 1px solid #ffffff50;
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow:
-    0 25px 60px #00152c70,
-    inset 0 1px 20px #ffffff25;
-  transform: perspective(1000px) rotateX(3deg);
+    0 25px 55px #00152f70,
+    inset 0 2px 10px #ffffff30;
+  transform: perspective(900px) rotateX(2deg);
+  animation: floating 4s ease-in-out infinite;
 }
 
-.close {
+@keyframes floating {
+  0%,100% { transform: perspective(900px) translateY(0) rotateX(2deg); }
+  50% { transform: perspective(900px) translateY(-7px) rotateX(2deg); }
+}
+
+/* CLOSE BUTTON */
+.close-btn {
   position: absolute;
   top: 12px;
   right: 14px;
-  z-index: 10;
-  width: 38px;
-  height: 38px;
-  border: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff50;
   border-radius: 50%;
-  background: #ffffff25;
+  background: #ffffff20;
   color: white;
-  font-size: 25px;
+  font-size: 24px;
   cursor: pointer;
+  z-index: 10;
 }
 
-.close:active {
+.close-btn:active {
   transform: scale(.9);
 }
 
-.animals {
-  font-size: 48px;
-  margin-bottom: 12px;
-  filter: drop-shadow(0 8px 10px #002b5960);
-  animation: float 3s ease-in-out infinite;
+.sea-animals {
+  text-align: center;
+  font-size: 55px;
+  margin: 10px 0;
+  filter: drop-shadow(0 8px 8px #001a3b70);
 }
 
-@keyframes float {
-  50% { transform: translateY(-8px); }
+.animal {
+  display: inline-block;
+  animation: animalFloat 3s ease-in-out infinite;
+}
+
+.animal:nth-child(2) {
+  animation-delay: .5s;
+}
+
+.animal:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes animalFloat {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
 }
 
 h1 {
-  font-size: 28px;
+  text-align: center;
+  font-size: 29px;
   letter-spacing: 4px;
-  margin-bottom: 8px;
-  text-shadow: 0 3px 15px #003b70;
+  margin: 5px 0;
+  text-shadow: 0 5px 15px #00375b;
 }
 
 .subtitle {
-  font-size: 12px;
+  text-align: center;
+  color: #d6faff;
+  font-size: 13px;
   letter-spacing: 2px;
-  color: #d5faff;
   margin-bottom: 25px;
 }
 
 .input-box {
-  margin: 14px 0;
+  margin: 15px 0;
+}
+
+.input-box label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 7px;
+  letter-spacing: 1px;
+  color: #e1faff;
 }
 
 .input-box input {
   width: 100%;
-  padding: 15px;
-  border-radius: 14px;
-  border: 1px solid #ffffff60;
+  padding: 14px;
   outline: none;
+  border: 1px solid #ffffff60;
+  border-radius: 14px;
+  background: #001e4650;
   color: white;
-  background: #ffffff18;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .input-box input::placeholder {
-  color: #e1faff;
+  color: #d4f5ff90;
 }
 
-.login-btn {
+.input-box input:focus {
+  border-color: #8af5ff;
+  box-shadow: 0 0 12px #50e5ff50;
+}
+
+.button {
   width: 100%;
-  margin-top: 15px;
-  padding: 15px;
   border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #9cf5ff, #21b7ec);
-  color: #003b62;
+  padding: 14px;
+  border-radius: 15px;
+  margin-top: 12px;
+  font-size: 14px;
   font-weight: bold;
-  font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 8px 25px #00d5ff40;
+  transition: .2s;
 }
 
-.login-btn:active {
-  transform: scale(.97);
+.login-button {
+  color: #00365a;
+  background: linear-gradient(135deg, #a3faff, #35d8f2);
+  box-shadow: 0 8px 20px #00cfff40;
+}
+
+.button:active {
+  transform: scale(.96);
 }
 
 .message {
-  margin-top: 15px;
+  text-align: center;
   font-size: 13px;
+  margin-top: 15px;
+  color: #fff;
   min-height: 18px;
 }
 
 .footer {
-  margin-top: 22px;
+  text-align: center;
+  color: #d4faff;
   font-size: 11px;
-  color: #d5faff;
-  letter-spacing: 1px;
-}
-
-/* WELCOME */
-#welcome {
-  display: none;
-}
-
-.welcome-title {
-  font-size: 26px;
-  margin: 20px 0;
-}
-
-.back-btn {
   margin-top: 20px;
-  background: #ffffff25;
-  border: 1px solid #ffffff70;
-  color: white;
-  padding: 13px 25px;
-  border-radius: 14px;
-  cursor: pointer;
+  letter-spacing: 2px;
 }
+
+/* PAGE SWITCH */
+.page {
+  display: none;
+  width: 100%;
+}
+
+#loginPage {
+  display: block;
+}
+
+.welcome-emoji {
+  text-align: center;
+  font-size: 70px;
+  margin: 15px 0;
+  animation: animalFloat 3s infinite;
+}
+
+.welcome-text {
+  text-align: center;
+  color: #e3fbff;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.secondary-button {
+  background: #ffffff20;
+  color: white;
+  border: 1px solid #ffffff60;
+}
+
+.closed-title {
+  font-size: 24px;
+}
+
+.closed-text {
+  text-align: center;
+  color: #e0faff;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="ocean">
-  <div class="wave"></div>
-  <div class="wave"></div>
-
-  <div class="bubble" style="left:10%;animation-delay:0s"></div>
-  <div class="bubble" style="left:25%;animation-delay:2s"></div>
-  <div class="bubble" style="left:45%;animation-delay:4s"></div>
-  <div class="bubble" style="left:65%;animation-delay:1s"></div>
-  <div class="bubble" style="left:85%;animation-delay:3s"></div>
-  <div class="bubble" style="left:55%;animation-delay:5s"></div>
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+  <div class="bubble b5"></div>
 </div>
 
 <div class="container">
 
-  <!-- LOGIN -->
-  <div class="card" id="login">
+<!-- LOGIN -->
+<div class="card page" id="loginPage">
 
-    <button class="close" type="button" onclick="closeLogin()">×</button>
+<button class="close-btn" type="button" onclick="closeLogin()">×</button>
 
-    <div class="animals">🐬 🐱</div>
+<div class="sea-animals">
+  <span class="animal">🐬</span>
+  <span class="animal">🐱</span>
+  <span class="animal">🐠</span>
+</div>
 
-    <h1>KEYLA S</h1>
-    <p class="subtitle">WELCOME TO THE OCEAN</p>
+<h1>KEYLA S</h1>
+<div class="subtitle">WELCOME TO OCEAN WORLD</div>
 
-    <form onsubmit="login(event)">
-      <div class="input-box">
-        <input
-          type="text"
-          id="username"
-          placeholder="Username"
-          autocomplete="off"
-          required
-        >
-      </div>
+<div class="input-box">
+<label>USERNAME</label>
+<input id="username" type="text" placeholder="Enter your username">
+</div>
 
-      <div class="input-box">
-        <input
-          type="password"
-          id="password"
-          placeholder="Password"
-          required
-        >
-      </div>
+<div class="input-box">
+<label>PASSWORD</label>
+<input id="password" type="password" placeholder="Enter password">
+</div>
 
-      <button class="login-btn" type="submit">
-        LOGIN
-      </button>
-    </form>
+<button class="button login-button" type="button" onclick="login()">
+LOGIN TO OCEAN
+</button>
 
-    <p class="message" id="message"></p>
+<div class="message" id="loginMessage"></div>
 
-    <div class="footer">
-      🌊 UNDER THE SEA 🌊
-    </div>
+<div class="footer">✦ UNDER THE SEA ✦</div>
 
-  </div>
+</div>
 
-  <!-- WELCOME -->
-  <div class="card" id="welcome">
+<!-- WELCOME PAGE -->
+<div class="card page" id="welcomePage">
 
-    <button class="close" type="button" onclick="closeLogin()">×</button>
+<button class="close-btn" type="button" onclick="closeWelcome()">×</button>
 
-    <div class="animals">🐠 🐬 🪼</div>
+<div class="welcome-emoji">🐬🫧🐚</div>
 
-    <h1>WELCOME!</h1>
+<h1 id="welcomeTitle">WELCOME!</h1>
 
-    <p class="welcome-title" id="welcomeName"></p>
+<p class="welcome-text">
+Welcome to my little ocean world.<br>
+Dive into a magical blue universe<br>
+filled with bubbles and sea creatures.
+</p>
 
-    <p>Welcome to the ocean world 🌊</p>
+<div class="sea-animals">
+🐳 🐙 🐟
+</div>
 
-    <button class="back-btn" onclick="backLogin()">
-      BACK
-    </button>
+<button class="button login-button" type="button" onclick="backLogin()">
+BACK
+</button>
 
-  </div>
+<div class="footer">OCEAN DREAMS ✦</div>
+
+</div>
+
+<!-- CLOSED PAGE -->
+<div class="card page" id="closedPage">
+
+<div class="sea-animals">🌊 🐚 🌊</div>
+
+<h1 class="closed-title">OCEAN CLOSED</h1>
+
+<p class="closed-text">
+The ocean is resting for now...<br>
+Want to dive back in?
+</p>
+
+<button class="button login-button" type="button" onclick="openLogin()">
+OPEN LOGIN
+</button>
+
+<div class="sea-animals">🐬 🫧 🐠</div>
+
+<div class="footer">SEE YOU UNDER THE SEA</div>
+
+</div>
 
 </div>
 
 <script>
-function login(event) {
-  event.preventDefault();
 
+/* PAGE CONTROL */
+function showPage(pageId) {
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("welcomePage").style.display = "none";
+  document.getElementById("closedPage").style.display = "none";
+
+  document.getElementById(pageId).style.display = "block";
+}
+
+/* LOGIN */
+function login() {
   const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
-
-  if (password !== "2585") {
-    message.textContent = "Password salah!";
-    return;
-  }
+  const message = document.getElementById("loginMessage");
 
   if (username === "") {
-    message.textContent = "Username harus diisi!";
+    message.textContent = "Please enter your username!";
     return;
   }
 
-  document.getElementById("login").style.display = "none";
-  document.getElementById("welcome").style.display = "block";
+  if (password !== "2585") {
+    message.textContent = "Wrong password! Try again.";
+    return;
+  }
 
-  document.getElementById("welcomeName").textContent = username;
+  document.getElementById("welcomeTitle").textContent =
+    "WELCOME, " + username.toUpperCase() + "!";
+
+  message.textContent = "";
+  showPage("welcomePage");
 }
 
-function backLogin() {
-  document.getElementById("welcome").style.display = "none";
-  document.getElementById("login").style.display = "block";
-}
-
+/* CLOSE LOGIN */
 function closeLogin() {
-  window.location.replace("about:blank");
+  showPage("closedPage");
 }
+
+/* CLOSE WELCOME */
+function closeWelcome() {
+  showPage("closedPage");
+}
+
+/* BACK */
+function backLogin() {
+  showPage("loginPage");
+}
+
+/* OPEN LOGIN */
+function openLogin() {
+  showPage("loginPage");
+}
+
 </script>
 
 </body>
 </html>
+    
